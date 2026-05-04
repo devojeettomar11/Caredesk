@@ -1,0 +1,213 @@
+/* ══════════════════════════════════════════════════════════
+   CareDesk v2 — Premium Design System
+   Aesthetic: "Luminous Dark" — deep space navy with
+   aurora glow, glass surfaces, silky micro-interactions
+══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Core palette ── */
+  --void:        #05070f;
+  --deep:        #080c18;
+  --surface:     #0d1221;
+  --glass:       rgba(255,255,255,0.04);
+  --glass-hover: rgba(255,255,255,0.07);
+  --glass-border:rgba(255,255,255,0.08);
+  --glass-strong:rgba(255,255,255,0.10);
+
+  /* Aurora accent colors */
+  --aurora-1: #6366f1;  /* indigo */
+  --aurora-2: #8b5cf6;  /* violet */
+  --aurora-3: #06b6d4;  /* cyan */
+  --aurora-4: #10b981;  /* emerald */
+
+  /* Primary CTA */
+  --primary:     #6366f1;
+  --primary-soft:rgba(99,102,241,0.15);
+  --primary-glow:rgba(99,102,241,0.4);
+
+  /* Status */
+  --s-open:     #f59e0b;
+  --s-assigned: #06b6d4;
+  --s-progress: #8b5cf6;
+  --s-resolved: #10b981;
+  --s-closed:   #475569;
+  --s-reopened: #f43f5e;
+
+  /* Priority */
+  --p-low:    #10b981;
+  --p-medium: #f59e0b;
+  --p-high:   #f43f5e;
+  --p-urgent: #ff1744;
+
+  /* Text */
+  --t-1: rgba(255,255,255,0.92);
+  --t-2: rgba(255,255,255,0.55);
+  --t-3: rgba(255,255,255,0.28);
+  --t-4: rgba(255,255,255,0.12);
+
+  /* Fonts */
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Plus Jakarta Sans', sans-serif;
+
+  /* Radii */
+  --r-sm:  8px;
+  --r-md:  14px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+  --r-2xl: 36px;
+
+  /* Shadows */
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  --shadow-card:  0 20px 60px rgba(0,0,0,0.5);
+  --shadow-glow:  0 0 40px rgba(99,102,241,0.2);
+  --shadow-btn:   0 4px 20px rgba(99,102,241,0.4);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--void);
+  color: var(--t-1);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Aurora background ─────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 120% 80% at 10% -10%, rgba(99,102,241,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 90% 20%,  rgba(139,92,246,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 80% at 50% 100%, rgba(6,182,212,0.06)  0%, transparent 50%),
+    var(--void);
+  pointer-events: none;
+}
+
+/* Animated aurora orbs */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle 600px at var(--orb-x, 20%) var(--orb-y, 30%), rgba(99,102,241,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Typography ────────────────────────────────────────── */
+h1,h2,h3,h4 { font-family: var(--sans); font-weight: 700; }
+a { color: var(--aurora-1); text-decoration: none; }
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+  50%      { box-shadow: 0 0 0 8px rgba(99,102,241,0.15); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.anim-fade-up   { animation: fadeUp   0.5s cubic-bezier(.16,1,.3,1) both; }
+.anim-fade-in   { animation: fadeIn   0.3s ease both; }
+.anim-scale-in  { animation: scaleIn  0.35s cubic-bezier(.16,1,.3,1) both; }
+.anim-slide-r   { animation: slideRight 0.4s cubic-bezier(.16,1,.3,1) both; }
+
+/* Stagger helpers */
+.d1 { animation-delay: .05s; }
+.d2 { animation-delay: .10s; }
+.d3 { animation-delay: .15s; }
+.d4 { animation-delay: .20s; }
+.d5 { animation-delay: .25s; }
+.d6 { animation-delay: .30s; }
+
+/* ── Glass card ────────────────────────────────────────── */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ── Form elements ─────────────────────────────────────── */
+input, select, textarea {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-sm);
+  color: var(--t-1);
+  padding: 11px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(99,102,241,0.6);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12), 0 0 20px rgba(99,102,241,0.08);
+  background: rgba(255,255,255,0.07);
+}
+input::placeholder, textarea::placeholder { color: var(--t-3); }
+select option { background: #1a1f35; color: var(--t-1); }
+label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--t-2);
+  margin-bottom: 7px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+button { font-family: var(--sans); cursor: pointer; border: none; outline: none; }
+button:active { transform: scale(0.97); }
